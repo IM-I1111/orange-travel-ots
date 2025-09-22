@@ -9,7 +9,24 @@ from supabase import create_client, Client
 # -----------------------------
 # Column name mapping (Excel-style)
 # -----------------------------
-COL = {'id': 'ID', 'entry_date': 'DOC DATE', 'client': 'CLIENT', 'guest': 'GUEST ', 'hotel': 'HOTEL', 'check_in': 'CHECKIN', 'check_out': 'CHECKOUT', 'nights': 'NIGHTS', 'rate': 'PER NIGHT', 'room_cost': 'TOTAL ROOM COST', 'additional': 'EXTRAS', 'final_amount': 'FINAL AMOUNT', 'employee': 'EMPLOYEE', 'booking_type': 'DIRECT/MMT', 'whatsapp_shared': 'whatsapp_shared', 'gstin': 'GSTIN'}
+COL = {
+    'id': 'ID',
+    'entry_date': 'DOC_DATE',
+    'client': 'CLIENT',
+    'guest': 'GUEST_NAME',
+    'hotel': 'HOTEL',
+    'checkin': 'CHECKIN',
+    'checkout': 'CHECKOUT',
+    'nights': 'NIGHTS',
+    'rate': 'PER_NIGHT',
+    'TOTAL_ROOM_COST': 'TOTAL_ROOM_COST',
+    'EXTRAS': 'EXTRAS',
+    'final_amount': 'FINAL_AMOUNT',
+    'employee': 'EMPLOYEE',
+    'booking_type': 'DIRECT/MMT',
+    'whatsapp_shared': 'whatsapp_shared',
+    'gstin': 'GSTIN'
+}
 
 # -----------------------------
 # Supabase Setup
