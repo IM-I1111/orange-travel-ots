@@ -9,24 +9,7 @@ from supabase import create_client, Client
 # -----------------------------
 # Column name mapping (Excel-style)
 # -----------------------------
-COL = {
-    'id': 'ID',
-    'entry_date': 'DOC_DATE',
-    'client': 'CLIENT',
-    'guest': 'GUEST_NAME',
-    'hotel': 'HOTEL',
-    'checkin': 'CHECKIN',
-    'checkout': 'CHECKOUT',
-    'nights': 'NIGHTS',
-    'rate': 'PER_NIGHT',
-    'TOTAL_ROOM_COST': 'TOTAL_ROOM_COST',
-    'EXTRAS': 'EXTRAS',
-    'final_amount': 'FINAL_AMOUNT',
-    'employee': 'EMPLOYEE',
-    'booking_type': 'DIRECT/MMT',
-    'whatsapp_shared': 'whatsapp_shared',
-    'gstin': 'GSTIN'
-}
+COL = {'id': 'ID', 'entry_date': 'DOC DATE', 'client': 'CLIENT', 'guest': 'GUEST ', 'hotel': 'HOTEL', 'check_in': 'CHECKIN', 'check_out': 'CHECKOUT', 'nights': 'NIGHTS', 'rate': 'PER NIGHT', 'room_cost': 'TOTAL ROOM COST', 'additional': 'EXTRAS', 'final_amount': 'FINAL AMOUNT', 'employee': 'EMPLOYEE', 'booking_type': 'DIRECT/MMT', 'whatsapp_shared': 'whatsapp_shared', 'gstin': 'GSTIN'}
 
 # -----------------------------
 # Supabase Setup
@@ -278,46 +261,32 @@ if choice == 'Dashboard':
 elif choice == 'Add Booking':
     st.subheader('➕ Add New Booking')
     with st.form('add_form', clear_on_submit=True):
-        CLIENT = st.text_input('CLIENT')
-        GUEST_NAME = st.text_input('GUEST_NAME')
-        HOTEL = st.text_input('HOTEL')
-        CHECKIN = st.date_input('CHECKIN', value=date.today())
-        CHECKOUT = st.date_input('CHECKOUT', value=date.today())
-        NIGHTS = st.number_input('NIGHTS', min_value=1, value=1)
-        PER_NIGHT = st.number_input('PER_NIGHT', min_value=0.0, step=50.0)
-        EXTRAS = st.number_input('EXTRAS', min_value=0.0, step=50.0)
-        EMPLOYEE = st.text_input('EMPLOYEE')
-        DIRECT_MMT = st.selectbox('DIRECT/MMT', ['DIRECT','MMT'])
-        GSTIN = st.text_input('GSTIN')
-
-        TOTAL_ROOM_COST = NIGHTS * PER_NIGHT
-        FINAL_AMOUNT = TOTAL_ROOM_COST + EXTRAS
-
-        st.info(f"💰 Calculated Final Amount: ₹{FINAL_AMOUNT}")
+        client = st.text_input('Client Name')
+        guest = st.text_input('Guest Name')
+        hotel = st.text_input('Hotel Name')
+        check_in = st.date_input('Check-in', value=date.today())
+        check_out = st.date_input('Check-out', value=date.today())
+        nights = st.number_input('Nights', min_value=1, value=1)
+        rate = st.number_input('Rate', min_value=0.0, step=50.0)
+        additional = st.number_input('Additional Charges', min_value=0.0, step=50.0)
+        employee = st.text_input('Employee')
+        btype = st.selectbox('Booking Type', ['Normal','MMT'])
+        gstin = st.text_input('GSTIN')
+        room_cost = nights * rate
+        final_amount = room_cost + additional
+        st.info(f"💰 Calculated Final Amount: ₹{final_amount}")
         submit = st.form_submit_button('💾 Save Booking')
-
     if submit:
-        DOC_DATE = date.today().strftime('%Y-%m-%d')
+        entry_date = date.today().strftime('%Y-%m-%d')
         data = {
-            "DOC_DATE": DOC_DATE,
-            "CLIENT": CLIENT,
-            "GUEST_NAME": GUEST_NAME,
-            "HOTEL": HOTEL,
-            "CHECKIN": str(CHECKIN),
-            "CHECKOUT": str(CHECKOUT),
-            "NIGHTS": int(NIGHTS),
-            "PER_NIGHT": float(PER_NIGHT),
-            "TOTAL_ROOM_COST": float(TOTAL_ROOM_COST),
-            "EXTRAS": float(EXTRAS),
-            "FINAL_AMOUNT": float(FINAL_AMOUNT),
-            "EMPLOYEE": EMPLOYEE,
-            "DIRECT/MMT": DIRECT_MMT,
-            "whatsapp_shared": "0",
-            "GSTIN": GSTIN
+            COL['entry_date']: entry_date, COL['client']: client, COL['guest']: guest,
+            COL['hotel']: hotel, COL['check_in']: str(check_in), COL['check_out']: str(check_out),
+            COL['nights']: int(nights), COL['rate']: float(rate), COL['room_cost']: float(room_cost),
+            COL['additional']: float(additional), COL['final_amount']: float(final_amount),
+            COL['employee']: employee, COL['booking_type']: btype, COL['whatsapp_shared']: 0, COL['gstin']: gstin
         }
         add_booking(data)
         st.success('✅ Booking added successfully!')
-
 
 # -----------------------------
 # Daily Report
